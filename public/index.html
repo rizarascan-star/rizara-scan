@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIZARA SCAN – Smart QR Generator</title>
+<meta name="description" content="RIZARA SCAN: buat QR Code dari link apa pun, dengan warna pilihan dan logo sekolah atau instansi di tengah. Unduh sebagai PNG atau PDF siap cetak.">
+<meta name="theme-color" content="#12295a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RIZARA SCAN – Smart QR Generator">
+<meta property="og:description" content="Buat QR Code dari link apa pun, dengan logo di tengah. Unduh PNG atau PDF siap cetak.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header><img id="hlogo" src="assets/logo-rizara.png" alt="Logo RIZARA SCAN"><div class="brand">RIZARA SCAN<small>Smart QR Generator</small></div></header>
+<main>
+<section>
+<h1>Ubah link apa pun jadi QR Code, sekali klik.</h1>
+<p class="lead">Tempel link formulir, website, video, atau dokumen, pilih warna, lalu simpan QR Code untuk slide, poster, atau pengumuman.</p>
+<div class="card">
+<label for="url">Link tujuan</label>
+<div class="row"><input id="url" type="url" inputmode="url" placeholder="https://contoh.com/..." autocapitalize="off" spellcheck="false" autocomplete="off"><button class="sm" id="paste" type="button">Tempel</button></div>
+<label for="cap">Teks di bawah QR</label>
+<input id="cap" type="text" value="Scan untuk membuka link" maxlength="60">
+<span class="lbl">Warna QR</span>
+<div class="swatches" id="sws" role="group" aria-label="Pilihan warna"><div class="custom"><input type="color" id="cust" value="#12295a" aria-label="Pilih warna sendiri"><span>Warna lain <b id="hex">#12295A</b></span></div></div>
+
+<div class="warn" id="warn">Warna ini terlalu terang, QR bisa sulit dipindai. Pilih warna yang lebih gelap.</div>
+<div class="toggle"><input type="checkbox" id="uselogo" checked><label for="uselogo" style="margin:0;font-weight:400">Tampilkan logo di tengah QR</label></div>
+<div class="toggle"><button class="sm" id="up" type="button">Unggah logo sekolah / instansi</button><button class="sm" id="rst" type="button" hidden>Pakai logo Rizara</button><input type="file" id="file" accept="image/*" hidden><span id="upn" style="color:var(--mut);font-size:13px"></span></div>
+<button class="primary" id="go" type="button">Buat QR Code</button>
+<div class="err" id="err" role="alert"></div>
+</div>
+</section>
+<section class="panel" aria-live="polite">
+<h2>Hasil QR Code</h2>
+<div class="qrbox"><div class="empty" id="empty">QR Code akan muncul di sini.</div><img id="out" alt="QR Code hasil" hidden></div>
+<div id="after" hidden>
+
+<p class="hint">Di HP: tekan lama gambar QR untuk menyimpan.</p>
+<div class="acts"><button class="gold" id="save" type="button">Simpan PNG</button><button class="navy" id="pdf" type="button">Unduh PDF</button><button class="ghost" id="again" type="button">Buat lagi</button></div>
+</div>
+</section>
+</main>
+<footer><div class="own"><b>RIZARA SCAN</b><div class="sub">SMART QR GENERATOR</div><p>Developed &amp; Owned by Rizky &amp; Arinda</p><p>© 2026 All Rights Reserved.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/app.js"></script></body></html>

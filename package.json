@@ -1,0 +1,12 @@
+{
+  "name": "rizara-scan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RIZARA SCAN - Smart QR Generator",
+  "author": "Rizky & Arinda",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "npx serve public",
+    "start": "npx serve public"
+  }
+}

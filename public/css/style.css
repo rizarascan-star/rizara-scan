@@ -1,0 +1,375 @@
+/* RIZARA SCAN - gaya tampilan. Warna utama ada di variabel :root di bawah. */
+:root {
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --ink:#12295a;
+  --mut:#5a6a8a;
+  --line:#dfe6f5;
+  --navy:#12295a;
+  --blue:#2d5be3;
+  --gold:#f0b429;
+}
+
+html {
+  scroll-padding-top:env(safe-area-inset-top,0px);
+}
+
+*,*:before,*:after {
+  box-sizing:border-box;
+}
+
+[hidden] {
+  display:none!important;
+}
+
+body {
+  margin:0;
+  color:var(--ink);
+  font:400 15px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  min-height:100vh;
+  background-color:#fbfcff;
+  background-image:radial-gradient(60% 45% at 8% 4%,#c9f1e6 0,transparent 70%),radial-gradient(55% 45% at 95% 8%,#d9d0ff 0,transparent 70%),radial-gradient(60% 50% at 85% 70%,#ffe0d2 0,transparent 70%),radial-gradient(60% 50% at 5% 85%,#cfe4ff 0,transparent 70%);
+  background-attachment:fixed;
+}
+
+h1,h2,.brand {
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 20px;
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:5;
+}
+
+header img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 6px #12295a40);
+}
+
+.brand {
+  font-weight:700;
+  font-size:17px;
+  line-height:1.2;
+  letter-spacing:.04em;
+}
+
+.brand small {
+  display:block;
+  font:500 12px "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--mut);
+  letter-spacing:0;
+}
+
+main {
+  max-width:980px;
+  margin:0 auto;
+  padding:20px 16px 24px;
+  display:grid;
+  gap:22px;
+  grid-template-columns:1fr;
+}
+
+@media(min-width:820px) {
+  main {
+    grid-template-columns:1.05fr .95fr;
+    align-items:start;
+    padding-top:22px;
+  }
+}
+
+h1 {
+  font-size:clamp(26px,3.6vw,31px);
+  line-height:1.15;
+  margin:0 0 8px;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+
+.lead {
+  color:var(--mut);
+  margin:0 0 14px;
+  max-width:46ch;
+}
+
+.card {
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid #fff;
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 18px 50px -18px #2d3f8a40,0 0 0 1px var(--line);
+}
+
+label,.lbl {
+  display:block;
+  font-weight:600;
+  font-size:13.5px;
+  margin:12px 0 5px;
+}
+
+label:first-child {
+  margin-top:0;
+}
+
+input[type=url],input[type=text] {
+  width:100%;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+}
+
+input:focus-visible,button:focus-visible,.sw:focus-visible {
+  outline:3px solid #8fb0ff;
+  outline-offset:2px;
+}
+
+.row {
+  display:flex;
+  gap:8px;
+}
+
+.row>* {
+  flex:1;
+}
+
+.row>button.sm {
+  flex:0 0 auto;
+}
+
+.swatches {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+
+.sw {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:3px solid #fff;
+  box-shadow:0 0 0 1px var(--line),0 3px 8px #12295a2a;
+  cursor:pointer;
+  padding:0;
+}
+
+.sw[aria-pressed=true] {
+  box-shadow:0 0 0 3px var(--blue),0 3px 8px #12295a2a;
+}
+
+.custom {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  order:9;
+  margin-left:6px;
+}
+
+.custom input[type=color] {
+  width:46px;
+  height:38px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:2px;
+  background:#fff;
+  cursor:pointer;
+}
+
+.custom span {
+  font-size:14px;
+  color:var(--mut);
+}
+
+.warn {
+  display:none;
+  margin-top:8px;
+  font-size:13px;
+  color:#8a5a00;
+  background:#fff3d6;
+  border-radius:10px;
+  padding:8px 10px;
+}
+
+.toggle {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+  font-size:14px;
+}
+
+.toggle input[type=checkbox] {
+  width:18px;
+  height:18px;
+  accent-color:var(--blue);
+}
+
+button {
+  font:600 14.5px "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  border:0;
+  border-radius:12px;
+  padding:12px 16px;
+  cursor:pointer;
+}
+
+.primary {
+  background:linear-gradient(135deg,#12295a,#2d5be3);
+  color:#fff;
+  width:100%;
+  margin-top:16px;
+  padding:13px;
+  font-size:15px;
+  box-shadow:0 12px 26px -10px #2d5be3aa;
+}
+
+.gold {
+  background:linear-gradient(135deg,#ffd35c,#f0b429);
+  color:#3a2a00;
+}
+
+.ghost {
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+
+button.sm {
+  padding:12px 14px;
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+
+.panel {
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:26px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 18px 50px -18px #2d3f8a40,0 0 0 1px var(--line);
+}
+
+.panel h2 {
+  margin:0 0 14px;
+  font-size:16px;
+  font-weight:700;
+}
+
+.qrbox {
+  background:#fff;
+  border-radius:18px;
+  padding:14px;
+  display:inline-block;
+  max-width:100%;
+  box-shadow:0 0 0 1px var(--line),0 10px 30px -12px #12295a40;
+}
+
+.qrbox img {
+  display:block;
+  width:min(300px,72vw);
+  height:auto;
+}
+
+.empty {
+  width:min(300px,72vw);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  color:var(--mut);
+  font-size:14px;
+  padding:20px;
+  background:repeating-linear-gradient(45deg,#f4f7ff,#f4f7ff 10px,#fff 10px,#fff 20px);
+  border-radius:10px;
+}
+
+.cap {
+  margin:14px 0 4px;
+  font-weight:600;
+}
+
+.hint {
+  font-size:13px;
+  color:var(--mut);
+  margin:0 0 14px;
+}
+
+.acts {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+}
+
+.acts button {
+  flex:1 1 140px;
+}
+
+.acts #again {
+  flex-basis:100%;
+}
+
+.navy {
+  background:linear-gradient(135deg,#12295a,#2d5be3);
+  color:#fff;
+}
+
+.err {
+  color:#b3261e;
+  font-size:14px;
+  margin-top:8px;
+  min-height:1.2em;
+}
+
+footer {
+  max-width:980px;
+  margin:0 auto;
+  padding:6px 16px 32px;
+}
+
+.own {
+  background:linear-gradient(160deg,#102a5c,#17407f);
+  color:#fff;
+  border-radius:28px;
+  text-align:center;
+  padding:28px 20px;
+  box-shadow:0 20px 44px -18px #12295a99;
+}
+
+.own b {
+  display:block;
+  font:800 clamp(22px,5vw,28px)/1.15 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.05em;
+}
+
+.own .sub {
+  margin:12px 0 0;
+  color:#bcd2ff;
+  letter-spacing:.08em;
+  font-size:12px;
+  font-weight:500;
+}
+
+.own p {
+  margin:8px 0 0;
+  font-size:13.5px;
+}
+
